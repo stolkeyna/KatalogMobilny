@@ -8,7 +8,7 @@
 <!--Tutaj zmieniamy sobie strone na inna dopóki nie mamy nawigacji-->
     <ShellContent
         Title="KatalogMobilny"
-        ContentTemplate="{DataTemplate local:NewProductPage}"
+        ContentTemplate="{DataTemplate local:ProduktListPage}"
         Route="MainPage" />
 
 </Shell>

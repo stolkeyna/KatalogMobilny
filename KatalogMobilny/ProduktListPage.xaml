@@ -12,7 +12,7 @@
         <!-- kolumn nie definiujemy bo bedzie tylko jedna -->
         <CollectionView Grid.Row="1" x:Name="ProductCollectionView" 
                         SelectionMode="Single"
-                        SelectionChanged="ProductCollectionView_SelectionChanged">
+                        SelectionChanged="ProductSelected">
             <!-- jeśli lista jest pusta: -->
             <CollectionView.EmptyView>
                 <Label Text="Brak produktów do wyświetlenia" 

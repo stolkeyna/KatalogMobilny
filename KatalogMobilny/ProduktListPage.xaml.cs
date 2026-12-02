@@ -16,9 +16,9 @@ public partial class ProduktListPage : ContentPage
         ProductCountLabel.Text = $"Produktów: {produkty.Count}";
     }
 
-    private async Task ProductCollectionView_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    private async void ProductSelected(object sender, SelectionChangedEventArgs e)
     {
-        if(e.CurrentSelection.FirstOrDefault() is Product selectedProduct)
+        if (e.CurrentSelection.FirstOrDefault() is Product selectedProduct)
         {
             await DisplayAlertAsync("Wybrano",
                 $"Wybrano produkt: {selectedProduct.Name}",

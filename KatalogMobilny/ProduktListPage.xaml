@@ -10,6 +10,9 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <!-- kolumn nie definiujemy bo bedzie tylko jedna -->
+        <Label Grid.Row="0" Text="Katalog produktów" 
+           FontSize="Large" FontAttributes="Bold" 
+           HorizontalOptions="Center" />
         <CollectionView Grid.Row="1" x:Name="ProductCollectionView" 
                         SelectionMode="Single"
                         SelectionChanged="ProductSelected">
@@ -20,9 +23,13 @@
                        VerticalOptions="Center" />
             </CollectionView.EmptyView>
         </CollectionView>
-        <Label Grid.Row="2" x:Name="ProductCountLabel" Text="Produktów: 0" />
-        <Label Grid.Row="0" Text="Katalog produktów" 
-               FontSize="Large" FontAttributes="Bold" 
-               HorizontalOptions="Center" />
+        <VerticalStackLayout Grid.Row="2">
+            <Label x:Name="ProductCountLabel" Text="Produktów: 0" />
+            <Label x:Name="SelectedProductLabel" Text="Wybrany produkt: Brak" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Button Grid.Column="0" HeightRequest="48" Text="Dodaj produkt testowy" Clicked="AddProduct" />
+                <Button Grid.Column="1" HeightRequest="48" Text="Usuń wybrany produkt" Clicked="ProductRemoved"/>
+            </Grid>
+        </VerticalStackLayout>
     </Grid>
 </ContentPage>

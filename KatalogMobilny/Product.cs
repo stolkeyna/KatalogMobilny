@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Xml.Linq;
@@ -8,7 +9,7 @@ using System.Xml.Linq;
 namespace KatalogMobilny
 {
     //internal jest opcjonalne
-    internal class Product
+    internal class Product : INotifyPropertyChanged
     {
         private string _name;
         public string Name
@@ -42,6 +43,7 @@ namespace KatalogMobilny
                 else
                 {
                     _price = value;
+                    OnPropertyChanged(nameof(Price));
                 }
             }
         }
@@ -55,6 +57,13 @@ namespace KatalogMobilny
         public double WarehouseValue
         {
             get { return _price * Ammount; }
+        }
+        public event PropertyChangedEventHandler? PropertyChanged;
+        protected void OnPropertyChanged(string propertyName)
+        {
+            //w momencie zmiany właściwości o nazwie propertyName
+            //wywołujemy zdarzenie PropertyChanged
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
         //Konstruktor - wymaga podanie wszystkich wartości przy tworzeniu objektu
         public Product(string name, double price, string category, int ammount, int minimalAmmount)

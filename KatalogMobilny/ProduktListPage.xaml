@@ -47,9 +47,10 @@
         <VerticalStackLayout Grid.Row="2">
             <Label x:Name="ProductCountLabel" Text="Produktów: 0" />
             <Label x:Name="SelectedProductLabel" Text="Wybrany produkt: Brak" />
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
                 <Button Grid.Column="0" HeightRequest="48" Text="Dodaj produkt testowy" Clicked="AddProduct" />
                 <Button Grid.Column="1" HeightRequest="48" Text="Usuń wybrany produkt" Clicked="ProductRemoved"/>
+                <Button Grid.Column="2" HeightRequest="48" Text="+10 zł" Clicked="EditProdukt"/>
             </Grid>
         </VerticalStackLayout>
     </Grid>

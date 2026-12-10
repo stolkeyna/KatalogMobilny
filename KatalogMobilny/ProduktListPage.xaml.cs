@@ -61,4 +61,14 @@ public partial class ProduktListPage : ContentPage
             DisplayAlert("Usuń", "Najpierw wybierz produkt z listy", "OK");
         }
     }
+
+    private void EditProdukt(object sender, EventArgs e)
+    {
+        //tylko na test żeby pokazać - zwiększa cene produktu o 10 zł
+        if (ProductCollectionView.SelectedItem is Product selectedProduct)
+        {
+            //możemy ją usunąć z ObservableCollection
+            selectedProduct.Price += 10;
+        }
+    }
 }

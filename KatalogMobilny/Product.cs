@@ -47,7 +47,7 @@ namespace KatalogMobilny
         }
         public int minimalAmmount;
 
-        public string Category;
+        public string Category { get; set; }
         public int Ammount { get; private set; }
         public int MinimalAmmount { get; set; }
 

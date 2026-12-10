@@ -26,11 +26,21 @@
             <!--Wzorzec jednego wiersza na liście-->
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="local:Product">
+                    <!--
                     <VerticalStackLayout Padding="8">
                         <Label Text="{Binding Name}" FontSize="16" FontAttributes="Bold"/>
                         <Label Text="{Binding Category}" />
                         <Label Text="{Binding Price, StringFormat='Cena: {0:C}'}" />
                     </VerticalStackLayout>
+                    -->
+                    <Grid ColumnDefinitions="*, auto" Padding="12,8" ColumnSpacing="8">
+                        <VerticalStackLayout Grid.Column="0" Padding="8">
+                            <Label Text="{Binding Name}" FontSize="16" FontAttributes="Bold"/>
+                            <Label Text="{Binding Category}" />
+                            <Label Text="{Binding Price, StringFormat='Cena: {0:C}'}" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1" VerticalOptions="Center" Text="{Binding Ammount, StringFormat='{0} szt.'}"/>
+                    </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>

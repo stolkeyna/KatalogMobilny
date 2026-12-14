@@ -4,6 +4,9 @@
              x:Class="KatalogMobilny.ProduktListPage"
              xmlns:local="clr-namespace:KatalogMobilny"
              Title="ProductListPage">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Nowy" Clicked="NewProdukt"/>
+    </ContentPage.ToolbarItems>
     <Grid RowSpacing="8" Padding="16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />

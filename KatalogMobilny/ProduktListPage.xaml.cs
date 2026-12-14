@@ -71,4 +71,9 @@ public partial class ProduktListPage : ContentPage
             selectedProduct.Price += 10;
         }
     }
+
+    private async void NewProdukt(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(NewProductPage));
+    }
 }

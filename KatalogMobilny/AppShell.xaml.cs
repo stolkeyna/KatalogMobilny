@@ -5,6 +5,8 @@
         public AppShell()
         {
             InitializeComponent();
+            //zarejestrujemy sobie stronę nowego produltu
+            Routing.RegisterRoute(nameof(NewProductPage), typeof(NewProductPage));
         }
     }
 }

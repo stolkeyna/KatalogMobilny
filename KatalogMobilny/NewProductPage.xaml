@@ -2,7 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="KatalogMobilny.NewProductPage"
-             Title="NewProductPage">
+             Title="Nowy produkt">
     <!--
     <VerticalStackLayout Spacing="8" Padding="20">
         <Label 
@@ -76,10 +76,24 @@
         <Label Grid.Row="5" Grid.Column="1" Text="Produkt dostępny" VerticalOptions="Center" x:Name="AvailableLabel"/>
         <Label Grid.Row="6" Grid.Column="0" Text="Opis" x:Name="EtykietaWartosc"/>
         <!-- tu wyświetlamy info o zmianach -->
+        <Grid Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button Grid.Row="0" Grid.Column="0" Text="Dodaj produkt" Clicked="NowyProdukt_Clicked" MinimumHeightRequest="48" Margin="8"/>
+            <Button Grid.Row="0" Grid.Column="1" Text="Reset" Clicked="Reset_Clicked" MinimumHeightRequest="48" Margin="8"/>
+            <Button Grid.Row="0" Grid.Column="2" Text="Anuluj" Clicked="AnulujKliked"  MinimumHeightRequest="48" Margin="8"/>
+        </Grid>
+            <!--
         <Button Grid.Row="8" Grid.Column="0" Text="Dodaj produkt" Clicked="NowyProdukt_Clicked" MinimumHeightRequest="48" Margin="8"/>
         <Button Grid.Row="8" Grid.Column="1" Text="Reset" Clicked="Reset_Clicked" MinimumHeightRequest="48" Margin="8"/>
-
-        <Label Grid.Row="9" Grid.ColumnSpan="2" x:Name="EtykietaWyniku" Text="" FontSize="18"/>
+            -->
+            <Label Grid.Row="9" Grid.ColumnSpan="2" x:Name="EtykietaWyniku" Text="" FontSize="18"/>
 
     </Grid>
 </ContentPage>
